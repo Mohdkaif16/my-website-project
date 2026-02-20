@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FertilizerSeedMart - Products</title>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="products.css">
+</head>
+<style>
+    /* ===== THEME ===== */ :root{ --green:#2e7d32; --accent:#ffb300; --light:#f4f8f4; }
+
+*{box-sizing:border-box;font-family:Poppins,sans-serif} body{background:var(--light);margin:0}
+
+/* ===== HEADER ===== */ header{ background:var(--green); color:white; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; }
+
+header input{ padding:8px 14px; border-radius:20px; border:none; width:40%; }
+
+/* ===== NAVBAR ===== */ nav{ display:flex; gap:20px; padding:10px; background:#e8f5e9; justify-content:center; font-weight:500; } nav a{text-decoration:none;color:#2e7d32}
+
+/* ===== PRODUCT GRID (SIDE BY SIDE) ===== */ .grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:20px; padding:20px; }
+
+/* Tablet */ @media(max-width:900px){ .grid{grid-template-columns:repeat(2, 1fr);} }
+
+/* Mobile */ @media(max-width:500px){ .grid{grid-template-columns:1fr;} }
+
+/* ===== PRODUCT CARD ===== */ .card{ background:white; padding:15px; border-radius:12px; text-align:center; box-shadow:0 3px 10px rgba(0,0,0,.08); transition:0.25s; }
+
+.card:hover{ transform:translateY(-5px); box-shadow:0 8px 18px rgba(0,0,0,.12); }
+
+.card img{ width:100%; height:160px; object-fit:cover; border-radius:10px; }
+
+.card h3{margin:10px 0 5px} .card p{font-weight:600;color:var(--green)}
+
+.card button{ background:var(--accent); border:none; padding:10px 16px; border-radius:20px; cursor:pointer; margin-top:10px; font-weight:600; }
+
+.card button:hover{background:#ffa000}
+</style>
+<body>
+
+<!-- HEADER -->
+<header>
+  <h2>🌾 FertilizerSeedMart Products</h2>
+  <input id="search" placeholder="Search products..." onkeyup="searchProducts()">
+</header>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="index.html">Home</a>
+  <a href="products.html">Products</a>
+  <a href="cart.html">Cart</a>
+  <a href="profile.html">Profile</a>
+</nav>
+
+<!-- PRODUCT GRID -->
+<div class="grid" id="grid"></div>
+
+<script>
+// Sample products
+const products=[
+{name:'Wheat Seeds',price:120,img:'https://images.unsplash.com/photo-1560493676-04071c5f467b'},
+{name:'Rice Seeds',price:150,img:'https://images.unsplash.com/photo-1598514982841-9a5d5c3b9e76'},
+{name:'DAP Fertilizer',price:1350,img:'https://images.unsplash.com/photo-1625246333195-78d9c38ad449'},
+{name:'Urea Fertilizer',price:300,img:'https://images.unsplash.com/photo-1586773860418-d37222d8fce3'}
+];
+
+const grid=document.getElementById('grid');
+
+// Display products
+function showProducts(list){
+  grid.innerHTML='';
+  list.forEach(p=>{
+    grid.innerHTML+=`<div class="card">
+      <img src="${p.img}">
+      <h3>${p.name}</h3>
+      <p>₹${p.price}</p>
+      <button onclick='addToCart(${JSON.stringify(p)})'>Add to Cart</button>
+    </div>`;
+  });
+}
+
+// Add to cart
+function addToCart(product){
+  let cart=JSON.parse(localStorage.getItem('cart')||'[]');
+  cart.push(product);
+  localStorage.setItem('cart',JSON.stringify(cart));
+  alert('Added to cart');
+}
+
+// Search products
+function searchProducts(){
+  const q=document.getElementById('search').value.toLowerCase();
+  const filtered=products.filter(p=>p.name.toLowerCase().includes(q));
+  showProducts(filtered);
+}
+
+showProducts(products);
+</script>
+</body>
+</html>

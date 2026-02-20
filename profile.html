@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FertilizerSeedMart - Profile</title>
+
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<style>
+    /* ===== Theme ===== */
+:root{
+  --green:#2e7d32;
+  --light:#f4f8f4;
+  --accent:#ffb300;
+}
+
+/* ===== Reset ===== */
+*{box-sizing:border-box;margin:0;font-family:Poppins,sans-serif}
+body{background:var(--light)}
+
+/* ===== Header ===== */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:var(--green);
+  color:#fff;
+  padding:14px 18px;
+}
+
+#search{
+  width:40%;
+  padding:8px 14px;
+  border:none;
+  border-radius:20px;
+}
+
+/* ===== Navbar ===== */
+nav{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  padding:10px;
+  background:#e8f5e9;
+}
+
+nav a{
+  text-decoration:none;
+  color:var(--green);
+  font-weight:500;
+}
+
+/* ===== Card Layout ===== */
+.container{max-width:650px;margin:30px auto}
+.card{
+  background:#fff;
+  padding:25px;
+  border-radius:16px;
+  box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+/* ===== Profile ===== */
+.profile-head{text-align:center;margin-bottom:15px}
+
+.avatar{
+  width:90px;height:90px;
+  margin:auto;
+  border-radius:50%;
+  background:#c8e6c9;
+  display:flex;align-items:center;justify-content:center;
+  font-size:34px;font-weight:700;color:var(--green);
+}
+
+/* ===== Form ===== */
+label{display:block;margin-top:12px;color:#555;font-size:14px}
+
+input{
+  width:100%;
+  padding:11px;
+  margin-top:6px;
+  border-radius:10px;
+  border:1px solid #ccc;
+}
+
+input:focus{
+  border-color:var(--green);
+  outline:none;
+  box-shadow:0 0 5px rgba(46,125,50,.25);
+}
+
+.btn{
+  width:100%;
+  margin-top:18px;
+  padding:12px;
+  border:none;
+  border-radius:25px;
+  background:var(--accent);
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* ===== Messages ===== */
+.success{text-align:center;margin-top:10px;font-size:14px}
+.info{background:#f1f8e9;padding:12px;border-radius:10px;margin-top:15px;font-size:14px}
+</style>
+<body>
+
+<header>
+  <h2>🌾 FertilizerSeedMart</h2>
+  <input type="text" id="search" placeholder="Search seeds, fertilizer...">
+  <div class="cart-btn">🛒 <span id="count">0</span></div>
+</header>
+
+<nav>
+  <a href="index.html".html">Home</a>
+  <a href="products.html">Products</a>
+  <a href="cart.html">Cart</a>
+  <a href="profile.html">Profile</a>
+</nav>
+
+<div class="container">
+  <div class="card">
+
+    <div class="profile-head">
+      <div class="avatar" id="avatar">F</div>
+      <h3 id="displayName">Farmer</h3>
+    </div>
+
+    <label>Name</label>
+    <input id="name" placeholder="Enter your name">
+
+    <label>Village</label>
+    <input id="village" placeholder="Enter your village">
+
+    <label>Phone</label>
+    <input id="phone" placeholder="10 digit mobile number">
+
+    <button class="btn" onclick="saveProfile()">Save Profile</button>
+    <div class="success" id="msg"></div>
+
+    <div class="info">
+      Your details help sellers contact you for delivery and support.
+    </div>
+
+  </div>
+</div>
+
+<script>
+function saveProfile(){
+  let name=document.getElementById('name').value.trim();
+  let village=document.getElementById('village').value.trim();
+  let phone=document.getElementById('phone').value.trim();
+
+  if(name===''||village===''||phone.length!==10){
+    document.getElementById('msg').innerText='Please enter valid details';
+    document.getElementById('msg').style.color='red';
+    return;
+  }
+
+  let data={name,village,phone};
+  localStorage.setItem('agrikart_user',JSON.stringify(data));
+
+  document.getElementById('msg').innerText='Profile saved successfully ✔';
+  document.getElementById('msg').style.color='green';
+
+  loadProfile();
+}
+
+function loadProfile(){
+  let d=JSON.parse(localStorage.getItem('agrikart_user')||'null');
+  if(!d)return;
+
+  document.getElementById('name').value=d.name;
+  document.getElementById('village').value=d.village;
+  document.getElementById('phone').value=d.phone;
+  document.getElementById('displayName').innerText=d.name;
+  document.getElementById('avatar').innerText=d.name.charAt(0).toUpperCase();
+}
+
+loadProfile();
+</script>
+
+</body>
+</html>
